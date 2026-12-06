@@ -22,30 +22,30 @@
 class Anomyze < Formula
   desc "Anomyze P2P daemon — encrypted mesh network for Chrome"
   homepage "https://anomyze.com"
-  version "0.18.1"
+  version "0.18.2"
   license "Proprietary"
 
   on_macos do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.18.1/anomyze-darwin-arm64"
-      sha256 "f7d28b3ff97cbc88461616574304130e280dd231122fc4c62e8829d987caea4d"
+      url "https://download.anomyze.network/releases/daemon/v0.18.2/anomyze-darwin-arm64"
+      sha256 "8f13460ccaa6e08205e4c076e2e618e6efadd82a05e898881b0cc0ed7970f8b6"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.18.1/anomyze-darwin-amd64"
-      sha256 "8bd8ece292acff39057ea8aece5303505060a30b92b9ea6ee0b79c9d8ed9b667"
+      url "https://download.anomyze.network/releases/daemon/v0.18.2/anomyze-darwin-amd64"
+      sha256 "30b5ebb0faf13a6ea44de75f0e355983ac3771f9c39e8205f61b0ba427d75ee5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.18.1/anomyze-linux-arm64"
-      sha256 "0b7f5b10bb8ae3885d78417b86d8a8efaa194df56c7e771067bfc51f9705ab96"
+      url "https://download.anomyze.network/releases/daemon/v0.18.2/anomyze-linux-arm64"
+      sha256 "cf536dd7aa8ea190de708fd4a9be93c74ec75511991b4026de506e73d5a9610b"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.18.1/anomyze-linux-amd64"
-      sha256 "726ecbedc692a03ac28468e7bd63f657a30e490c4a1e29029f604d13dc6a423a"
+      url "https://download.anomyze.network/releases/daemon/v0.18.2/anomyze-linux-amd64"
+      sha256 "a3bb7cc484d7ac748b69bb1bfb1d5ddd84236101544f4fa2a85a4c52592faeff"
     end
   end
 
@@ -57,8 +57,25 @@ class Anomyze < Formula
     bin.install_symlink "anomyze" => "anomyzed"
   end
 
+  # `brew services start anomyze` runs the daemon at login (a launchd agent on
+  # macOS, a systemd user unit on Linux), so the machine is a node without
+  # Chrome open. --service: no native messaging on stdin, the identity in
+  # ~/.anomyze, IPC + console on loopback only, one daemon per data dir;
+  # Chrome's native-messaging host attaches to it instead of starting another.
+  service do
+    run [opt_bin/"anomyze", "--service"]
+    keep_alive true
+    log_path var/"log/anomyze.log"
+    error_log_path var/"log/anomyze.log"
+  end
+
   def caveats
     <<~EOS
+      Start the daemon now and at every login (it shows up as a node without
+      Chrome open):
+
+        brew services start anomyze
+
       To complete setup, register the NMH manifest for your Chrome extension:
 
         anomyze --install-nmh --extension-id=YOUR_32_CHAR_ID
@@ -76,10 +93,31 @@ class Anomyze < Formula
       key is never stored) and adds it to your login keychain. Upgrading from
       an older release: run it again — it replaces the old, unrestricted CA.
 
+      To run the daemon at login, without Chrome open:
+
+        brew services start anomyze
+
+      Chrome's extension then attaches to it. Log: #{var}/log/anomyze.log.
+      Check it with: anomyze console
+
+      The menu-bar app (the globe in the menu bar, and the first-run window
+      that connects this computer to your account) is not part of this
+      formula yet (a cask is a follow-up). On macOS, get it from this release:
+
+        curl -fsSLo /tmp/AnomyzeMenuBar.zip \
+          https://download.anomyze.network/releases/daemon/v#{version}/AnomyzeMenuBar.zip
+        mkdir -p ~/Applications && ditto -x -k /tmp/AnomyzeMenuBar.zip /tmp/anomyze-menu && \
+          ditto /tmp/anomyze-menu/AnomyzeMenuBar.app ~/Applications/Anomyze.app
+        open ~/Applications/Anomyze.app
+
+      Its SHA-256 is in that release's SHA256SUMS. It is not signed by Apple
+      yet: if macOS refuses it, right-click it in Finder → Open → Open (once).
+
       The legacy `anomyzed` command is a symlink to `anomyze` for this release.
       New scripts should call `anomyze` directly.
 
-      To uninstall the NMH manifest + CA trust before removing this formula:
+      To uninstall the NMH manifest + CA trust before removing this formula
+      (and `brew services stop anomyze` if you started it):
         anomyze --uninstall-nmh
         anomyze --uninstall-trust
     EOS
