@@ -22,30 +22,30 @@
 class Anomyze < Formula
   desc "Anomyze P2P daemon — encrypted mesh network for Chrome"
   homepage "https://anomyze.com"
-  version "0.20.3"
+  version "0.20.4"
   license "Proprietary"
 
   on_macos do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.20.3/anomyze-darwin-arm64"
-      sha256 "6aa343c9ffd65b91017b662e471066bd79caa4ea47b343a0fbd9b38c602de90b"
+      url "https://download.anomyze.network/releases/daemon/v0.20.4/anomyze-darwin-arm64"
+      sha256 "f337ac58e74d41e91240e73f27e72331457986ba86817dad07fa192cd4f9c39d"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.20.3/anomyze-darwin-amd64"
-      sha256 "9f029b7f7f6a655350cf8b546b15cb5bae5e5056d9ad8cd4ac54275c54807c93"
+      url "https://download.anomyze.network/releases/daemon/v0.20.4/anomyze-darwin-amd64"
+      sha256 "c89a4fdb8ec9206fee4db460528e7c9deb781d5c20e43b29ab563c750aff9131"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.20.3/anomyze-linux-arm64"
-      sha256 "5437cf3644529fa9ef2f5c9dad7046f60156c26cf193c4a872eed217ed3b9ab1"
+      url "https://download.anomyze.network/releases/daemon/v0.20.4/anomyze-linux-arm64"
+      sha256 "8f46f531dfde20c3614c1d14c3c419a5c6c5d0eca0346f31a2f2c47d447fe2db"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.20.3/anomyze-linux-amd64"
-      sha256 "d747003fcb8779c132f1d744e598efb5f8882f775885fb256f9e53224d2ed3c4"
+      url "https://download.anomyze.network/releases/daemon/v0.20.4/anomyze-linux-amd64"
+      sha256 "fc7568ef4bbbb8fb08433f9e32bf52ce4731a5463e86cab14e1658ec05ce0a03"
     end
   end
 
@@ -112,6 +112,10 @@ class Anomyze < Formula
 
       Its SHA-256 is in that release's SHA256SUMS. It is not signed by Apple
       yet: if macOS refuses it, right-click it in Finder → Open → Open (once).
+
+      Updates: `brew upgrade anomyze` updates the daemon only. Once the app is
+      in ~/Applications/Anomyze.app it updates itself from the signed release
+      (Check for updates in its menu, or automatically) — brew never touches it.
 
       The legacy `anomyzed` command is a symlink to `anomyze` for this release.
       New scripts should call `anomyze` directly.
