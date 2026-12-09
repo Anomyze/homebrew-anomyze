@@ -22,30 +22,30 @@
 class Anomyze < Formula
   desc "Anomyze P2P daemon — encrypted mesh network for Chrome"
   homepage "https://anomyze.com"
-  version "0.20.12"
+  version "0.20.13"
   license "Proprietary"
 
   on_macos do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.20.12/anomyze-darwin-arm64"
-      sha256 "18e47d9a45c2f15e69b9ecf86131d8116dcb57934d4b7b9fe3ec7f17644d021b"
+      url "https://download.anomyze.network/releases/daemon/v0.20.13/anomyze-darwin-arm64"
+      sha256 "c6d9e304e10c26da34c85df2cd31f95674ef8fa639cd939eeb3f11e21f0887fc"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.20.12/anomyze-darwin-amd64"
-      sha256 "0ec9a2dc5c749f6e820cbe732377219cba14abf4a89212a309bf4de7a92fe058"
+      url "https://download.anomyze.network/releases/daemon/v0.20.13/anomyze-darwin-amd64"
+      sha256 "5cb4a355f9e9347b57b3f2d6c608096045c16a781faf0962a4556d0ec6512d42"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.20.12/anomyze-linux-arm64"
-      sha256 "a42ed6271e4c9144226d6a4f7c49dd691ad30c2a55b083cc0f2cfce26e4ea298"
+      url "https://download.anomyze.network/releases/daemon/v0.20.13/anomyze-linux-arm64"
+      sha256 "fd99948a49a2be269dac82754635f19b6cd7097e664e66890588e93fecead055"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.20.12/anomyze-linux-amd64"
-      sha256 "abd9add6932cdaf4b3ad93703354ca355658849fbc7b960eb565e768e369db41"
+      url "https://download.anomyze.network/releases/daemon/v0.20.13/anomyze-linux-amd64"
+      sha256 "e65b8f82e9646b54fd5e372263acce19329ca9c77cb73f656b868d0b533be4b1"
     end
   end
 
@@ -71,59 +71,21 @@ class Anomyze < Formula
 
   def caveats
     <<~EOS
-      Start the daemon now and at every login (it shows up as a node without
-      Chrome open):
+      ◉ Anomyze — your private node
 
-        brew services start anomyze
+        Start it now and at every login:   brew services start anomyze
+        Next: open app.anomyze.com and sign in — this computer will appear in Nodes.
 
-      To complete setup, register the NMH manifest for your Chrome extension:
+      Optional
+        Menu-bar app (macOS; updates itself, brew never touches it):
+          curl -fsSLo /tmp/Anomyze.zip https://download.anomyze.network/releases/daemon/v#{version}/AnomyzeMenuBar.zip
+          ditto -x -k /tmp/Anomyze.zip /tmp/anomyze-app && mkdir -p ~/Applications && \\
+            ditto /tmp/anomyze-app/AnomyzeMenuBar.app ~/Applications/Anomyze.app && open ~/Applications/Anomyze.app
+        Direct browser link (one keychain prompt):  anomyze --install-trust
+        Chrome extension:  anomyze --install-nmh --extension-id=<32-char id>, then quit and reopen Chrome
 
-        anomyze --install-nmh --extension-id=YOUR_32_CHAR_ID
-
-      Your Extension ID is visible at chrome://extensions with Developer Mode on.
-      Then FULLY QUIT Chrome (⌘Q on Mac) and relaunch.
-
-      To use the daemon path from the webapp (anomyze.network), trust the
-      daemon's local CA — wss://localhost only works once it's in your keychain:
-
-        anomyze --install-trust
-
-      Run it as yourself, not with sudo. It creates ~/.anomyze/certs/wss-ca.pem
-      if missing (a CA limited to localhost, 127.0.0.0/8 and ::1 whose signing
-      key is never stored) and adds it to your login keychain. Upgrading from
-      an older release: run it again — it replaces the old, unrestricted CA.
-
-      To run the daemon at login, without Chrome open:
-
-        brew services start anomyze
-
-      Chrome's extension then attaches to it. Log: #{var}/log/anomyze.log.
-      Check it with: anomyze console
-
-      The menu-bar app (the globe in the menu bar, and the first-run window
-      that connects this computer to your account) is not part of this
-      formula yet (a cask is a follow-up). On macOS, get it from this release:
-
-        curl -fsSLo /tmp/AnomyzeMenuBar.zip \
-          https://download.anomyze.network/releases/daemon/v#{version}/AnomyzeMenuBar.zip
-        mkdir -p ~/Applications && ditto -x -k /tmp/AnomyzeMenuBar.zip /tmp/anomyze-menu && \
-          ditto /tmp/anomyze-menu/AnomyzeMenuBar.app ~/Applications/Anomyze.app
-        open ~/Applications/Anomyze.app
-
-      Its SHA-256 is in that release's SHA256SUMS. It is not signed by Apple
-      yet: if macOS refuses it, right-click it in Finder → Open → Open (once).
-
-      Updates: `brew upgrade anomyze` updates the daemon only. Once the app is
-      in ~/Applications/Anomyze.app it updates itself from the signed release
-      (Check for updates in its menu, or automatically) — brew never touches it.
-
-      The legacy `anomyzed` command is a symlink to `anomyze` for this release.
-      New scripts should call `anomyze` directly.
-
-      To uninstall the NMH manifest + CA trust before removing this formula
-      (and `brew services stop anomyze` if you started it):
-        anomyze --uninstall-nmh
-        anomyze --uninstall-trust
+      Log: #{var}/log/anomyze.log · console: anomyze console
+      Before `brew uninstall anomyze`: anomyze --uninstall-nmh; anomyze --uninstall-trust
     EOS
   end
 
