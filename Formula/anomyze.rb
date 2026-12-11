@@ -22,30 +22,30 @@
 class Anomyze < Formula
   desc "Anomyze P2P daemon — encrypted mesh network for Chrome"
   homepage "https://anomyze.com"
-  version "0.20.18"
+  version "0.20.19"
   license "Proprietary"
 
   on_macos do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.20.18/anomyze-darwin-arm64"
-      sha256 "c6f5026307cd1b790950634f0165516668ae41521557354236201b8787dd8b51"
+      url "https://download.anomyze.network/releases/daemon/v0.20.19/anomyze-darwin-arm64"
+      sha256 "3b49bf8e343e3f03e8907a8d8d6853ee564f6a80e00784c3c6fd15945b698bb7"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.20.18/anomyze-darwin-amd64"
-      sha256 "0a3338c65862d3a4e8da759e660000c1ab1db4ba46df3c1f46a5524715d58597"
+      url "https://download.anomyze.network/releases/daemon/v0.20.19/anomyze-darwin-amd64"
+      sha256 "3529003e3032daae8c40f43ca3f832ea681745a19ca5747affab4873ec9256dd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.20.18/anomyze-linux-arm64"
-      sha256 "5ac07e34735d2799ce5711ac3c189648870f1ba4bb87bac5634a1c1ee245805e"
+      url "https://download.anomyze.network/releases/daemon/v0.20.19/anomyze-linux-arm64"
+      sha256 "1b64a0a5f967630bee823f7177e3a0d805ed15235f1956cdbf0debfbd9a14e8a"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.20.18/anomyze-linux-amd64"
-      sha256 "f06a65a0fcd1cb33c3c6dff841c650044ada19e3f1ddef7d57e8fd447f4a00a6"
+      url "https://download.anomyze.network/releases/daemon/v0.20.19/anomyze-linux-amd64"
+      sha256 "d33d7cba863ef4ac998639ca9ed70ae53aa65955a37ee6566fc364dd48a31d2e"
     end
   end
 
@@ -77,10 +77,13 @@ class Anomyze < Formula
         Next: open app.anomyze.com and sign in — this computer will appear in Nodes.
 
       Optional
-        Menu-bar app (macOS; updates itself, brew never touches it):
-          curl -fsSLo /tmp/Anomyze.zip https://download.anomyze.network/releases/daemon/v#{version}/AnomyzeMenuBar.zip
-          ditto -x -k /tmp/Anomyze.zip /tmp/anomyze-app && mkdir -p ~/Applications && \\
-            ditto /tmp/anomyze-app/AnomyzeMenuBar.app ~/Applications/Anomyze.app && open ~/Applications/Anomyze.app
+        Menu-bar app (macOS; updates itself, brew never touches it). Checked against the signed release
+        before it is opened (needs `brew install minisign`):
+          d="$(mktemp -d)" && cd "$d" && u=https://download.anomyze.network/releases/daemon/v#{version} && \\
+            curl -fsSLO "$u/AnomyzeMenuBar.zip" -O "$u/SHA256SUMS" -O "$u/SHA256SUMS.minisig" && \\
+            minisign -Vm SHA256SUMS -P RWRb0d4I7vkkbmf44H64ZLYVOTVG8Mt7oJJXmFhgJZ+pcfCqAcBsJN2T && \\
+            grep ' AnomyzeMenuBar.zip$' SHA256SUMS | shasum -a 256 -c - && ditto -x -k AnomyzeMenuBar.zip app && \\
+            mkdir -p ~/Applications && ditto app/AnomyzeMenuBar.app ~/Applications/Anomyze.app && open ~/Applications/Anomyze.app
         Direct browser link (one keychain prompt):  anomyze --install-trust
         Chrome extension:  anomyze --install-nmh --extension-id=<32-char id>, then quit and reopen Chrome
 
