@@ -22,30 +22,30 @@
 class Anomyze < Formula
   desc "Anomyze P2P daemon — encrypted mesh network for Chrome"
   homepage "https://anomyze.com"
-  version "0.20.52"
+  version "0.20.53"
   license "Proprietary"
 
   on_macos do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.20.52/anomyze-darwin-arm64"
-      sha256 "721ed7bf116f8ad187f51cb4150419cdb311c62943a1d5e649f7fedd449806c0"
+      url "https://download.anomyze.network/releases/daemon/v0.20.53/anomyze-darwin-arm64"
+      sha256 "75ee59f1263f9477cec44d2190b36dd0b6d391e328866ca5dced6be0db366689"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.20.52/anomyze-darwin-amd64"
-      sha256 "905ad11634b483564de3834481e1991139a00ec0aa27f263eee4131bc26ae0a9"
+      url "https://download.anomyze.network/releases/daemon/v0.20.53/anomyze-darwin-amd64"
+      sha256 "f2e85a160aad87404ca7dc50cb1fcfe82ec878e6cf84558d9040fdd05a188411"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://download.anomyze.network/releases/daemon/v0.20.52/anomyze-linux-arm64"
-      sha256 "a6bff6ccd17f7c653be6bfefb92d2aef009a3bc5f750e7c2d8e4caca7e73be64"
+      url "https://download.anomyze.network/releases/daemon/v0.20.53/anomyze-linux-arm64"
+      sha256 "72518d59e5d3d270601a1854eec06720094377bc042b0f829ac95be1ba3ce70b"
     end
 
     on_intel do
-      url "https://download.anomyze.network/releases/daemon/v0.20.52/anomyze-linux-amd64"
-      sha256 "2e2a83ad8db94cf9667d9af9b47ec12de257ca910e2ba5ffdaeda672074a92ec"
+      url "https://download.anomyze.network/releases/daemon/v0.20.53/anomyze-linux-amd64"
+      sha256 "9fc8e94abad3dba1c20717d5dedb494717d1ffc1fb4a90b85192b99a0053640f"
     end
   end
 
